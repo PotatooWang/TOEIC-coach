@@ -1,0 +1,512 @@
+{
+  "schema_version": "1.0.0",
+  "sheets": {
+    "Dashboard": {
+      "headers": [
+        "Learning overview",
+        "Value",
+        "Definition",
+        "",
+        "Skill",
+        "Level",
+        "Evidence",
+        "Correct rate"
+      ],
+      "rows": [],
+      "primary_key": null
+    },
+    "Profile": {
+      "headers": [
+        "key",
+        "value"
+      ],
+      "rows": [
+        [
+          "historical_score",
+          null
+        ],
+        [
+          "minimum_score",
+          null
+        ],
+        [
+          "milestone_score",
+          null
+        ],
+        [
+          "stretch_score",
+          null
+        ],
+        [
+          "next_exam",
+          null
+        ],
+        [
+          "graduation_deadline",
+          null
+        ],
+        [
+          "daily_minutes",
+          15
+        ],
+        [
+          "frequency",
+          "daily"
+        ],
+        [
+          "initial_new_words",
+          10
+        ],
+        [
+          "language",
+          "auto"
+        ],
+        [
+          "weaknesses",
+          null
+        ],
+        [
+          "budget",
+          "free-first"
+        ],
+        [
+          "coach_style",
+          "direct, evidence-based"
+        ],
+        [
+          "morning_reminder",
+          false
+        ],
+        [
+          "evening_check",
+          true
+        ],
+        [
+          "weekly_assessment_minutes",
+          15
+        ],
+        [
+          "monthly_assessment_minutes",
+          60
+        ],
+        [
+          "goal",
+          "TOEIC and practical English"
+        ],
+        [
+          "timezone",
+          null
+        ],
+        [
+          "record_policy",
+          "actual-only"
+        ],
+        [
+          "gamification",
+          false
+        ],
+        [
+          "notification_recipient",
+          null
+        ],
+        [
+          "notification_channel",
+          "chat"
+        ],
+        [
+          "notification_time",
+          null
+        ],
+        [
+          "storage_backend",
+          null
+        ],
+        [
+          "approved_account",
+          null
+        ],
+        [
+          "role_mode",
+          "integrated"
+        ],
+        [
+          "system_instance_id",
+          null
+        ],
+        [
+          "notification_account",
+          null
+        ],
+        [
+          "optional_email_authorized",
+          false
+        ],
+        [
+          "target_exam_type",
+          "TOEIC Listening & Reading"
+        ]
+      ],
+      "primary_key": "key"
+    },
+    "State": {
+      "headers": [
+        "key",
+        "value"
+      ],
+      "rows": [
+        [
+          "target_score",
+          null
+        ],
+        [
+          "stretch_score",
+          null
+        ],
+        [
+          "historical_score",
+          null
+        ],
+        [
+          "latest_score",
+          null
+        ],
+        [
+          "daily_minutes",
+          15
+        ],
+        [
+          "daily_new_words",
+          6
+        ],
+        [
+          "current_streak",
+          0
+        ],
+        [
+          "longest_streak",
+          0
+        ],
+        [
+          "priority_skill",
+          null
+        ],
+        [
+          "current_difficulty",
+          null
+        ],
+        [
+          "last_study_date",
+          null
+        ],
+        [
+          "next_assessment",
+          null
+        ],
+        [
+          "schema_version",
+          "1.0.0"
+        ],
+        [
+          "system_enabled",
+          false
+        ],
+        [
+          "deployment_status",
+          "building"
+        ],
+        [
+          "activation_authorized",
+          false
+        ],
+        [
+          "automation_test_status",
+          "pending"
+        ],
+        [
+          "manual_setup_status",
+          "pending"
+        ],
+        [
+          "diagnostic_status",
+          "pending"
+        ],
+        [
+          "activation_pending_skills_authorized",
+          false
+        ]
+      ],
+      "primary_key": "key"
+    },
+    "DailyPlan": {
+      "headers": [
+        "plan_id",
+        "date",
+        "topic",
+        "task",
+        "target_minutes",
+        "status",
+        "session_id",
+        "updated_at"
+      ],
+      "rows": [],
+      "primary_key": "plan_id"
+    },
+    "StudyLog": {
+      "headers": [
+        "session_id",
+        "date",
+        "duration",
+        "topic",
+        "new_words",
+        "reviewed_words",
+        "correct",
+        "total",
+        "summary",
+        "status"
+      ],
+      "rows": [],
+      "primary_key": "session_id"
+    },
+    "Vocabulary": {
+      "headers": [
+        "word_id",
+        "word",
+        "pos",
+        "meaning",
+        "definition",
+        "example",
+        "collocation",
+        "source",
+        "status",
+        "mastery",
+        "review_count",
+        "lapse_count",
+        "interval",
+        "ease_factor",
+        "last_review",
+        "next_review"
+      ],
+      "rows": [],
+      "primary_key": "word_id"
+    },
+    "ReviewLog": {
+      "headers": [
+        "review_id",
+        "session_id",
+        "word_id",
+        "date",
+        "rating",
+        "correct",
+        "interval_before",
+        "interval_after",
+        "next_review"
+      ],
+      "rows": [],
+      "primary_key": "review_id"
+    },
+    "ErrorLog": {
+      "headers": [
+        "error_id",
+        "session_id",
+        "date",
+        "topic",
+        "question",
+        "user_answer",
+        "correct_answer",
+        "error_type",
+        "explanation",
+        "status",
+        "next_review"
+      ],
+      "rows": [],
+      "primary_key": "error_id"
+    },
+    "SkillTree": {
+      "headers": [
+        "skill_id",
+        "skill",
+        "level",
+        "evidence_count",
+        "correct_rate",
+        "updated_at",
+        "notes"
+      ],
+      "rows": [
+        [
+          "SK1",
+          "Vocabulary recognition",
+          "pending",
+          0,
+          null,
+          null,
+          "No evidence yet; do not assign Lv0."
+        ],
+        [
+          "SK2",
+          "Vocabulary use",
+          "pending",
+          0,
+          null,
+          null,
+          "No evidence yet; do not assign Lv0."
+        ],
+        [
+          "SK3",
+          "Listening recognition",
+          "pending",
+          0,
+          null,
+          null,
+          "No evidence yet; do not assign Lv0."
+        ],
+        [
+          "SK4",
+          "Listening comprehension",
+          "pending",
+          0,
+          null,
+          null,
+          "No evidence yet; do not assign Lv0."
+        ],
+        [
+          "SK5",
+          "Grammar",
+          "pending",
+          0,
+          null,
+          null,
+          "No evidence yet; do not assign Lv0."
+        ],
+        [
+          "SK6",
+          "Reading comprehension",
+          "pending",
+          0,
+          null,
+          null,
+          "No evidence yet; do not assign Lv0."
+        ],
+        [
+          "SK7",
+          "Reading speed",
+          "pending",
+          0,
+          null,
+          null,
+          "No evidence yet; do not assign Lv0."
+        ],
+        [
+          "SK8",
+          "Speaking",
+          "pending",
+          0,
+          null,
+          null,
+          "No evidence yet; do not assign Lv0."
+        ]
+      ],
+      "primary_key": "skill_id"
+    },
+    "Assessment": {
+      "headers": [
+        "assessment_id",
+        "date",
+        "type",
+        "source",
+        "listening_score",
+        "reading_score",
+        "total_score",
+        "duration_minutes",
+        "notes"
+      ],
+      "rows": [],
+      "primary_key": "assessment_id"
+    },
+    "Resources": {
+      "headers": [
+        "resource_id",
+        "type",
+        "title",
+        "url",
+        "status",
+        "notes"
+      ],
+      "rows": [
+        [
+          "RES-NGSL",
+          "vocabulary",
+          "NGSL 1.2",
+          "https://www.newgeneralservicelist.com/new-general-service-list",
+          "bundled",
+          "Browne, Culligan, Phillips. CC BY-SA 4.0. 2809 entries; normalized lemma and ranked stats. https://creativecommons.org/licenses/by-sa/4.0/"
+        ],
+        [
+          "RES-TSL",
+          "vocabulary",
+          "TSL 1.2",
+          "https://www.newgeneralservicelist.com/toeic-service-list",
+          "bundled",
+          "Browne, Culligan. CC BY-SA 4.0. 1250 entries; 5 missing frequency/SFI retained as blank. https://creativecommons.org/licenses/by-sa/4.0/"
+        ],
+        [
+          "RES-NGSL-SUP",
+          "vocabulary",
+          "NGSL supplementary words",
+          "https://www.newgeneralservicelist.com/new-general-service-list",
+          "optional",
+          "Unranked; import separately only after deduplication."
+        ]
+      ],
+      "primary_key": "resource_id"
+    },
+    "SystemLog": {
+      "headers": [
+        "event_id",
+        "date",
+        "action",
+        "status",
+        "details"
+      ],
+      "rows": [],
+      "primary_key": "event_id"
+    },
+    "VocabularyCatalog": {
+      "headers": [
+        "word_id",
+        "lemma",
+        "source",
+        "source_version",
+        "frequency_rank",
+        "frequency_per_million",
+        "SFI"
+      ],
+      "rows": [],
+      "primary_key": "word_id"
+    }
+  },
+  "catalog": {
+    "file": "vocabulary_catalog.json",
+    "counts": {
+      "NGSL": 2809,
+      "TSL": 1250
+    },
+    "version": "1.2",
+    "license": "CC BY-SA 4.0"
+  },
+  "folder_layout": [
+    "01_System",
+    "02_Data",
+    "03_Reports/weekly",
+    "03_Reports/monthly",
+    "04_Backup"
+  ],
+  "defaults": {
+    "daily_minutes": 15,
+    "role_mode": "integrated",
+    "backend": "google-drive",
+    "notification_channel": "chat",
+    "new_words": 6,
+    "weekly_assessment_minutes": 15,
+    "monthly_assessment_minutes": 60
+  }
+}

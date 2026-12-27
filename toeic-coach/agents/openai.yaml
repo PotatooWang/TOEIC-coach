@@ -1,0 +1,14 @@
+interface:
+  display_name: TOEIC Personal Coach
+  short_description: Deploy and operate a personalized TOEIC learning system
+  default_prompt: Use $toeic-coach to set up or continue my personalized TOEIC training
+    system.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
