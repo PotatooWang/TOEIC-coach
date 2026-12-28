@@ -1,0 +1,47 @@
+# Capability-based platform and storage adapters
+
+## Choose without making the learner a developer
+Treat these as candidate adapters, not guarantees based on product name, plan or UI. Use actual tool descriptions, account boundaries, and qualification evidence. Inspect existing authorized installation first: preserve its backend, IDs and state. Never migrate implicitly because a new skill version prefers another backend.
+
+For a new instance recommend the first eligible low-friction option:
+1. Private platform-native persistent storage with fresh-session discovery, read/write and safe replacement, verified for the intended runtime.
+2. Authorized connected storage (Google Drive native Sheets/docs fast path when supported; other provider with equivalent contract).
+3. Private durable local JSON (CLI/desktop agent only when filesystem survives sessions and is authorized). SQLite or other databases are allowed only with an implemented equivalent 13-table contract and tested export/restore; no bundled SQLite adapter is assumed.
+4. Portable private export/import, not automatically synced. If persistence cannot be verified, fail closed and offer diagnostic or isolated practice, not a fully activated system. If no store exists or cannot be read, report the gates as unverified/logically disabled, not as actual persisted false values. Do not create formal learning records or schedule tasks.
+
+Honor an explicit eligible storage preference (including Drive); don't require the user to connect another account when a native backend is sufficient. Offer the next eligible choice if blocked; obtain destination authorization before provisioning and never silently move private records.
+
+## Candidate platforms
+
+| Platform | Workspace / role candidate | Storage candidate and caution |
+|---|---|---|
+| ChatGPT | Existing or new Project where supported; split chats only if actual provisioning/initialization verified. Otherwise integrated first chat. | Library/Space private files with lookup, stable ID, create/read and guarded replace if actual tools permit. Project files and remembered chat content alone are not a mutable store. Use native JSON file strategy below; if a real native spreadsheet backend meets contract it is also eligible. |
+| Claude | Projects or supported workspace; qualify actual classic chat or thread controls, otherwise integrated first chat. | Private project knowledge can hold reference instructions; it is not automatically writable shared state. Artifact persistent storage is a candidate only where private state is accessible by the intended coaching runtime, supports safe updates and backup/export/restore, and does not require exposing personal data. If artifact state only lives inside the artifact, do not treat it as globally accessible to normal chat, roles, or schedules. Claude Code/desktop with verified durable private filesystem can use local JSON. |
+| Gemini | Gem may share instructions/knowledge; pinned chats/Gem are not proof of cross-chat management. Use integrated first conversation unless actual project/thread and binding capabilities verified. | Gems/Canvas/uploads alone are not proof of writable cross-chat storage. Qualify any available native private persistent file operation; otherwise recommend authorized Drive if available, or durable local storage for a CLI/desktop agent. |
+| Other AI agent | Supported project/workspace or same chat/agent as integrated Coach. | Qualify actual filesystem, private platform-native store or authorized connector using the same tests. |
+
+Do not assume free, paid, mobile, web, or desktop surfaces have the same tools. Never require a browser automation workaround, dummy scheduled tasks, public artifacts, external service credentials, or sharing-permission changes to emulate missing functionality.
+
+## Adapter contract and qualification
+Every candidate must implement instance discovery (unique private manifest), creation, current authoritative read by stable locator/version, bounded logical table read/inspection, guarded upsert/write of exact existing IDs, independent readback, backup/export and isolated restore. Use the canonical 13-table schema/catalog, typed activation gates, provenance and ID semantics. Preserve all evidence and existing authoritative docs. Folderless stores may represent logical paths with stable manifest mappings. A provider that cannot safely replace or append and read back current data is not a qualifying dynamic store.
+
+After consent, use a separate disposable fixture with unique ID/off gates and no personal learning data; record actual evidence per capability:
+- Identity/private scope and locator: can find exactly this fixture and not another account/instance.
+- Create/read/replace: write a sentinel, reopen by identity from storage (not cached context), verify stable locator plus version or equivalent; confirm source schema and booleans survive.
+- Conflict/duplicate: an outdated revision must be rejected when conditional updates are supported; same key retry cannot duplicate. For a store without conditional guards, allow only demonstrably exclusive serialized writes, with fresh content/version/hash check before writing and readback; if no exclusivity, reject backend. Do not claim a local hash alone prevents remote races.
+- Persistence: fresh execution session can rediscover/read the fixture and actual latest value. If independent chats are offered, test from another authorized conversation. If independent chat access is untested, no split mode; use integrated only if durable reopen from its intended runtime is verified. If fresh session cannot be tested, mark pending rather than infer persistence from a product description.
+- Private backup/export and isolated restore (different locator and instance ID, gates off; original unchanged). If backup or required durability/write integrity fails, no formal activation.
+- Schedule runtime: if requested, verify it can independently rediscover/read and safely write the same store (with coordination), plus authorized target and timezone. Untested or unsupported: manual mode, no fake schedule, no dummy task to create a chat.
+- Voice UI and interactive forms are separate capabilities; actual audio needed for listening evidence; unknown modality follows the voice/text pause protocol. A form must return real values.
+
+Record pass / failed / pending / unsupported per capability in manifest and actual maintenance log. Only qualified core storage permits activation. Missing chat/scheduler capability does not block qualified manual integrated mode. Never promote an untested store to verified.
+
+## Native file-store JSON strategy
+Keep private TOEIC_Manifest.json (or equivalent) and TOEIC_Database.json with matching instance UUID. Keep versioned rule docs and separate timestamped backup files/records under actual stable locators. The bundled local_store.py is a validated file-format/operation helper, not a connector. If supported, materialize a private working copy, run it locally to initialize/validate/inspect/upsert, then write back through the platform's connector; the staging location is temporary and never authoritative. No requirement to expose technical file handling to the learner. Do not recreate an existing file on each session.
+
+Before mutation resolve the manifest and exact file ID in the authorized account; fetch actual current content and provider revision. Validate instance ID, headers, typed gates and relevant IDs. Use bounded reads where native; a JSON backend may require whole-file transport but inspect only necessary logical records, not all history in prompt. Apply guarded local operations on an isolated working copy and preserve same instance UUID/keys. Re-read source before writing; require provider compare-and-swap with expected version where available (e.g. a Library file's actual supported versioned replace). If provider lacks CAS, use documented exclusive single-writer workflow and no concurrent jobs; do not enable split writes or scheduled writes unless safe coordination is verified. Stop on conflict/uncertainty; preserve pending records with original IDs. Reconcile by reading latest version, never blind retry or overwrite.
+
+Verify the returned locator, new version, content equality or equivalent semantic diff, affected IDs/values, schema and gates on independent read. Record saved only after confirmation. Retain backup snapshots with independent locators; never overwrite production to test restore. If using manual export only, tell learner explicitly that unsynced records must be imported/reconciled before the next formal session; no promise of automatic persistence.
+
+## Role and lifecycle routing
+First conversation = Building before approval. Choose split only with verified supported creation/initialization for all role destinations, common store access, and safe write coordination. Otherwise keep integrated Coach in that original conversation after activation, with all seven internal modes, including admin and manual automation. The learner says "start", "practice listening", "check progress", etc.; the AI routes automatically. Do not ask the learner to manually choose or create a role chat. A verified locator in a fresh session can restore the same instance; no dependence on context memory. Upgrade integrated to split only after verifying new bindings/coordination and preserving the existing instance, with consent. No new database or duplicate schedule.
