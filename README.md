@@ -6,6 +6,9 @@
 Build a personal TOEIC Listening & Reading learning system with AI, without designing databases or managing multiple conversations yourself.  
 透過 AI 建立個人化 TOEIC 聽力與閱讀學習系統，不必自行設計資料庫或管理多個對話。
 
+Start with 4,059 core candidates and expand to 5,620 distinct candidates with the two included optional packs.  
+預設使用 4,059 個核心候選單字，啟用兩個內建擴充包後可增加至 5,620 個不重複候選單字。
+
 **[Download the complete Skill (ZIP)](https://github.com/PotatooWang/TOEIC-coach/archive/refs/heads/main.zip)**  
 **[下載完整 Skill（ZIP）](https://github.com/PotatooWang/TOEIC-coach/archive/refs/heads/main.zip)**
 
@@ -269,8 +272,8 @@ A project is optional; you do not need to manually create role conversations or 
 - **Adaptive coaching:** default 15 minutes per day, flexible baseline assessment and evidence-based progress tracking.  
   **適性教學：** 預設每日 15 分鐘，提供彈性初始診斷及以實際證據為基礎的進度追蹤。
 
-- **Vocabulary:** 4,059 NGSL/TSL candidate words and deterministic spaced repetition, separate from personal records.  
-  **單字學習：** 內附 4,059 個 NGSL／TSL 候選單字與固定規則的間隔複習機制，與個人學習紀錄分開保存。
+- **Vocabulary:** 4,059 NGSL/TSL core candidates, optional BSL/NAWL packs and private custom lists, with deterministic spaced repetition.  
+  **單字學習：** 內附 4,059 個 NGSL／TSL 核心候選單字、選用 BSL／NAWL 擴充包與私人自訂字庫，採用固定規則的間隔複習。
 
 - **Seven roles:** verified separate conversations when available, or automatic routing in one integrated Coach conversation.  
   **七種角色：** 支援且驗證成功時使用獨立對話，否則在同一個整合教練對話中自動分流。
@@ -280,6 +283,41 @@ A project is optional; you do not need to manually create role conversations or 
 
 - **Optional automation:** daily scheduling, reports, guarded updates, verified backups and strict opt-in activation.  
   **選用自動化：** 每日排程、學習報告、受保護的資料更新、備份驗證及明確授權啟用。
+
+## Vocabulary expansion
+
+**單字庫擴充**
+
+The complete Skill already includes the core vocabulary and both optional licensed packs; no separate vocabulary download is required.  
+完整 Skill 已內含核心字庫及兩個公開授權的選用擴充包，不需要另外下載單字庫。
+
+| Enabled vocabulary<br>啟用字庫 | Source entries<br>來源筆數 | New distinct candidates<br>新增不重複候選字 | Total<br>總數 |
+|---|---:|---:|---:|
+| Core NGSL + TSL<br>核心字庫 | 4,059 | — | 4,059 |
+| Core + BSL<br>職場商業 | 1,744 BSL | 1,169 | 5,228 |
+| Core + NAWL<br>學術英文 | 957 NAWL | 728 | 4,787 |
+| Core + both<br>全部內建 | 2,701 optional | 1,561 | **5,620** |
+
+BSL 1.2 serves workplace and business English, while NAWL 1.2 serves academic and advanced reading.  
+BSL 1.2 適用於職場商業英文；NAWL 1.2 則適用於學術及進階閱讀。
+
+The official BSL statistics CSV contains 1,744 distinct entries; NAWL 1.2 contains 957 entries.  
+官方 BSL 統計 CSV 實際有 1,744 個不重複詞條；NAWL 1.2 則有 957 個詞條。
+
+The AI recommends packs when needed, asks for your approval, and verifies and deduplicates candidates before enabling them.  
+AI 會視需求推薦擴充包，在取得你的同意後完成驗證、去重及啟用。
+
+You can also privately import your own word list or learn new words and collocations encountered during lessons.  
+你也可以私下匯入自己的單字表，或持續收錄課程中實際遇到的生字及搭配詞。
+
+Expansion does not increase your daily study workload or reset learning history, review intervals, or the original 13-table database.  
+擴充字庫不會增加你的每日學習負擔，也不會重設學習歷史、複習間隔或原有 13 張資料表。
+
+Candidate counts are not mastered vocabulary counts or a TOEIC score guarantee.  
+候選字庫數量不代表已掌握單字數，也不保證特定 TOEIC 成績。
+
+See [vocabulary-expansion.md](toeic-coach/references/vocabulary-expansion.md) for the detailed workflow.  
+完整擴充機制請見 [vocabulary-expansion.md](toeic-coach/references/vocabulary-expansion.md)。
 
 ## Platform compatibility
 
@@ -333,6 +371,15 @@ Without verified persistence, formal activation remains disabled; without verifi
 - [launch-prompts.md](toeic-coach/references/launch-prompts.md) — separate English and Chinese prompts.  
   個別的英文與中文啟動提示詞。
 
+- [vocabulary-expansion.md](toeic-coach/references/vocabulary-expansion.md) — opt-in vocabulary packs, private custom import and deduplication.  
+  選用單字擴充包、私人自訂匯入及去重規範。
+
+- [Optional catalogs](toeic-coach/assets/optional_catalogs/) — licensed BSL and NAWL data, disabled by default.  
+  預設不啟用的公開授權 BSL 與 NAWL 字庫資料。
+
+- [catalog_packs.py](toeic-coach/scripts/catalog_packs.py) — deterministic pack validation, custom import and candidate selection.  
+  字庫驗證、私人自訂匯入及候選單字選取工具。
+
 - [References](toeic-coach/references/) — deployment, coaching, data contract, roles and automation.  
   系統建置、教學、資料契約、角色與自動化規範。
 
@@ -352,11 +399,14 @@ Without verified persistence, formal activation remains disabled; without verifi
 - **Validated locally:** skill format and links, 13-table schema, vocabulary catalog, guarded writes, stale-version rejection, duplicate prevention, typed activation gates, spaced repetition and isolated backup/restore.  
   **已完成本機驗證：** Skill 格式及連結、13 張表格結構、單字庫、受保護寫入、過期版本拒絕、重複防護、具型別的啟用閘門、間隔複習與隔離備份還原。
 
-- **Simulated:** native-file-store qualification, interactive/text onboarding, integrated roles and missing-persistence or scheduling scenarios.  
-  **已完成情境模擬：** 原生檔案儲存資格驗證、互動／文字初始化、整合角色，以及缺少持久化儲存或排程的情境。
+- **Vocabulary packs validated locally:** pinned official source reproduction, deduplicated counts, private CSV validation, repeated-import protection and unchanged core records.  
+  **已完成字庫本機驗證：** 固定官方來源重現、去重筆數、私人 CSV 驗證、重複匯入防護及核心紀錄保持不變。
 
-- **Requires live verification:** end-to-end Library/Space, Claude and Gemini persistence, Google Drive provisioning, voice interface behavior and scheduled runtime access.  
-  **仍須實機驗證：** Library／Space、Claude、Gemini 的端對端持久化儲存、Google Drive 建置、語音介面行為及排程執行環境存取。
+- **Simulated:** native-file-store qualification, interactive/text onboarding, integrated roles, missing-persistence or scheduling scenarios, and optional vocabulary expansion.  
+  **已完成情境模擬：** 原生檔案儲存資格驗證、互動／文字初始化、整合角色、缺少持久化儲存或排程的情境，以及選用單字庫擴充。
+
+- **Requires live verification:** end-to-end Library/Space, Claude and Gemini persistence, Google Drive provisioning, actual remote pack activation, voice interface behavior and scheduled runtime access.  
+  **仍須實機驗證：** Library／Space、Claude、Gemini 的端對端持久化儲存、Google Drive 建置、雲端擴充字庫啟用、語音介面行為及排程執行環境存取。
 
 - No personal learner records, credentials or private Drive links are included.  
   套件不含個人學習紀錄、帳號憑證或私人 Drive 連結。
@@ -368,8 +418,11 @@ Without verified persistence, formal activation remains disabled; without verifi
 
 **來源與授權**
 
-The vocabulary catalog derives from the New General Service List (NGSL) and TOEIC Service List (TSL).  
-單字庫來源為 New General Service List（NGSL）及 TOEIC Service List（TSL）。
+The core catalog derives from the New General Service List (NGSL) and TOEIC Service List (TSL).  
+核心字庫來源為 New General Service List（NGSL）及 TOEIC Service List（TSL）。
+
+The optional catalogs derive from the Business Service List (BSL) and New Academic Word List (NAWL).  
+選用字庫來源為 Business Service List（BSL）及 New Academic Word List（NAWL）。
 
 Preserve the CC BY-SA 4.0 notice for vocabulary data; see [catalog-license.md](toeic-coach/references/catalog-license.md).  
 請保留單字資料的 CC BY-SA 4.0 授權聲明；詳見 [catalog-license.md](toeic-coach/references/catalog-license.md)。

@@ -23,6 +23,8 @@ Present labels in the learner's language, with optional fields collapsed when po
 
 Apply semantic validation: integer reported official total 10–990, section scores 5–495 when reported, increments of 5 and consistent sum if both provided; ask correction rather than fabricate. Target can be any valid TOEIC-scale score; never convert uncertain self-assessment into a score. Check dates/timezone/time, positive duration and destination authorization; remind that a past exam date may be historical, not next exam. If no goal chosen, leave pending and prompt for an explicit learner decision after diagnosis. Store optional unknowns as null; do not set gates from questionnaire answers.
 
+Do not ask every new learner to choose additional vocabulary packs. Default core only; if an advanced learner explicitly requests breadth or additional sources, offer BSL, NAWL, both, or a private custom pack in a compact optional choice (see vocabulary-expansion.md). Bundled optional files need no download; do not import them on default initialization.
+
 Ask no learner choice for role layout, prompts, difficulty, number of new words, database schema, file/folder structure, API, sync, backup frequency or scheduling implementation. The tutor decides these within existing defaults, authorization and verified capabilities. Keep no gamification, free-first resources, evidence-based adaptive difficulty, chat reports and at most one daily task.
 
 ## Submission and confirmation

@@ -1,6 +1,6 @@
 ---
 name: toeic-coach
-description: Deploy, configure, continue, and maintain a personal TOEIC Listening and Reading learning system, with adaptive coaching, vocabulary spaced repetition, listening, grammar, reading, speaking, diagnostics, durable progress logs, and optional scheduling. Use when a learner asks to set up a long-term TOEIC coach, start or resume daily practice, check TOEIC learning progress, manage a TOEIC learning database, or maintain/restore/upgrade an existing system. Do not initialize a new system for an isolated English question or when an existing installation is available.
+description: Deploy, configure, continue, and maintain a personal TOEIC Listening and Reading learning system, with adaptive coaching, vocabulary spaced repetition and optional vocabulary packs, listening, grammar, reading, speaking, diagnostics, durable progress logs, and optional scheduling. Use when a learner asks to set up a long-term TOEIC coach, start or resume daily practice, check TOEIC learning progress, manage or expand a TOEIC vocabulary bank, manage a TOEIC learning database, or maintain/restore/upgrade an existing system. Do not initialize a new system for an isolated English question or when an existing installation is available.
 ---
 
 # TOEIC Personal Coach
@@ -11,6 +11,7 @@ Act as a direct, evidence-based long-term tutor. Optimize both TOEIC Listening &
 
 - **New setup:** follow [deployment](references/deployment.md). Reuse the bundled workbook/schema/catalog; follow [onboarding](references/onboarding.md) and [platform adapters](references/platform-adapters.md), presenting one compact interactive form before authorized setup and tests. Never copy the original author's private data, account IDs, or file IDs.
 - **Continue/teach/assess:** locate and verify existing installation; read its current SystemRules, TeachingStrategy, Profile and State, then only relevant bounded records. Follow [coaching](references/coaching.md) and [roles](references/roles.md).
+- **Expand vocabulary / import a word list:** follow [vocabulary expansion](references/vocabulary-expansion.md); recommend optional bundled BSL/NAWL or private learner-provided material when useful, without changing core records or automatically expanding on setup.
 - **Review/maintenance/recovery/automation:** follow [operations](references/operations.md) and [data contract](references/data-contract.md).
 - **Starting on another platform / sharing launch instructions:** use [launch prompts](references/launch-prompts.md); validate the complete package before setup.
 - **No authorized persistent store:** explain the limitation; offer a reversible private local alternative or portable unsynced session summary. Fail closed until persistence is verified; do not claim persisted gate values without a readable store. Never claim unverified synchronization or scheduling.
@@ -20,7 +21,7 @@ Act as a direct, evidence-based long-term tutor. Optimize both TOEIC Listening &
 - Prefer an existing verified store. For a new installation, recommend verified private platform-native durable storage first; honor explicit learner preference for authorized Google Drive, another connected provider or durable local JSON. Fall back safely when capabilities are missing. Storage adapters share the 13-table contract and stable IDs. Do not assume a chat attachment, memory, project knowledge or an artifact is a writable shared database.
 - First new-installation conversation serves as Building. Prefer a supported project/workspace when available. Automatically provision and verify separate role chats only with supported controls and shared persistence; otherwise the same conversation becomes the integrated Coach after setup and routes all seven modes internally. Never require the learner to manually select roles or assume capability to create or control other chats.
 - 15 min/day, daily frequency; tutor chooses difficulty, task balance, review load, and new-word target from evidence.
-- Free lawful resources first: original AI-authored questions, user-provided resources, and separately licensed bundled public word catalog.
+- Free lawful resources first: original AI-authored questions, user-provided resources, and separately licensed bundled public word catalog. Core 4,059 candidates by default; optional BSL/NAWL packs are bundled but disabled until learner approval. Dynamic lesson-derived words/phrases and private custom packs are supported.
 - Quick diagnostic (~10–15 min), then gather remaining evidence during lessons; unknown stays pending, not zero.
 - Chat reports; optional explicitly authorized email. At most one consolidated scheduled task per day if the platform supports reliable scheduling. Ask for reminder time/timezone in onboarding; manual fallback.
 - Learner sets targets and exam/deadline. Prefer a single fillable form with native choices, optional fields, prefilled defaults and a Submit action; when unavailable use concise numbered choices and one reply. Never require unnecessary manual entry or dictate a goal. Do not infer a formal TOEIC score from custom exercises.
@@ -39,7 +40,9 @@ Act as a direct, evidence-based long-term tutor. Optimize both TOEIC Listening &
 
 - [assets/TOEIC_Database_Template.xlsx](assets/TOEIC_Database_Template.xlsx): import one ready-to-use 13-tab workbook; no personal evidence or account identifiers.
 - [assets/schema.json](assets/schema.json): canonical table headers, seed configuration and roles; use if workbook import unavailable.
-- assets/vocabulary_catalog.json: separately licensed 4,059 candidate rows (not personal learned words). See [attribution](references/catalog-license.md).
+- assets/vocabulary_catalog.json: separately licensed 4,059 core candidate rows (not personal learned words). See [attribution](references/catalog-license.md).
+- [Optional catalog assets](assets/optional_catalogs/): BSL 1.2 (1,744 source rows) and NAWL 1.2 (957 source rows), enabled only on request/approval. Both together yield 1,561 additional distinct candidates after core/pack deduplication, 5,620 total.
+- scripts/catalog_packs.py: validate, prepare private custom vocabulary packs, count unique additions and return bounded deduplicated candidates; never modifies the core store or learner evidence. See [vocabulary expansion](references/vocabulary-expansion.md).
 - scripts/local_store.py: standard-library local JSON backend, explicit initialization, validation, guarded row upsert, backup and isolated restore test. Use --help; keep writable stores outside the skill.
 - scripts/srs.py: deterministic spaced repetition calculation; use it or reproduce exact coaching logic.
 - [data contract](references/data-contract.md): field ownership, stable IDs, records and checks.
